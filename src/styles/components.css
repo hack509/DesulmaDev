@@ -1,0 +1,348 @@
+/* ==========================================================================
+   Reusable components
+   ========================================================================== */
+
+/* ---------- Buttons ---------- */
+.btn {
+  --btn-bg: transparent;
+  --btn-fg: var(--color-text);
+  --btn-border: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 46px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    transform var(--dur-fast) var(--ease),
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn svg {
+  flex-shrink: 0;
+  transition: transform var(--dur) var(--ease);
+}
+
+.btn:hover svg:last-of-type {
+  transform: translateX(2px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.btn--primary {
+  --btn-bg: var(--color-primary-strong);
+  --btn-fg: var(--color-on-primary);
+  box-shadow: 0 6px 20px -8px color-mix(in srgb, var(--color-primary) 70%, transparent);
+}
+
+.btn--primary:hover {
+  --btn-bg: color-mix(in srgb, var(--color-primary-strong) 88%, #000);
+  box-shadow: var(--shadow-glow);
+}
+
+.btn--secondary {
+  --btn-bg: var(--color-surface);
+  --btn-border: var(--color-border-strong);
+}
+
+.btn--secondary:hover {
+  --btn-border: var(--color-primary);
+  --btn-bg: var(--color-surface-2);
+}
+
+.btn--ghost {
+  --btn-fg: var(--color-text-soft);
+  --btn-border: var(--color-border);
+}
+
+.btn--ghost:hover {
+  --btn-fg: var(--color-text);
+  --btn-bg: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  --btn-border: color-mix(in srgb, var(--color-primary) 40%, transparent);
+}
+
+.btn--sm {
+  min-height: 38px;
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* ---------- Icon buttons ---------- */
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+  color: var(--color-text-soft);
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease), background-color var(--dur) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.icon-btn:hover {
+  color: var(--color-text);
+  border-color: color-mix(in srgb, var(--color-primary) 50%, transparent);
+}
+
+.icon-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.icon-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.icon-btn:disabled {
+  opacity: 0.5;
+}
+
+.icon-btn--primary {
+  background: var(--color-primary-strong);
+  border-color: transparent;
+  color: var(--color-on-primary);
+}
+
+.icon-btn--primary:hover {
+  color: var(--color-on-primary);
+}
+
+/* ---------- Text link ---------- */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-primary-text);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  text-underline-offset: 4px;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--card-pad);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.card__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-4);
+}
+
+.card__icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  color: var(--color-primary-text);
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+
+/* ---------- Section heading ---------- */
+.section {
+  padding-block: var(--section-y);
+  position: relative;
+}
+
+.section--alt {
+  background: var(--color-bg-alt);
+  border-block: 1px solid var(--color-border);
+}
+
+.section-heading {
+  max-width: 680px;
+  margin-bottom: var(--heading-gap);
+}
+
+.section-heading--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-accent-text);
+  letter-spacing: 0.02em;
+  margin-bottom: var(--space-3);
+}
+
+.section-title {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-4);
+}
+
+.section-lead {
+  color: var(--color-muted);
+  font-size: var(--text-md);
+}
+
+/* ---------- Chips & badges ---------- */
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-text-soft);
+  background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface-2));
+  border: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  background: var(--color-surface-glass);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.status__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status--done .status__dot {
+  background: var(--color-success);
+}
+
+.status--progress .status__dot {
+  background: var(--color-warning);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-warning) 25%, transparent);
+}
+
+.status--research .status__dot {
+  background: var(--color-secondary);
+}
+
+.monogram {
+  --monogram-accent: var(--color-primary);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  letter-spacing: -0.01em;
+  color: var(--monogram-accent);
+  background: color-mix(in srgb, var(--monogram-accent) 14%, var(--color-surface));
+  border: 1px solid color-mix(in srgb, var(--monogram-accent) 35%, transparent);
+}
+
+.monogram--lg {
+  width: 52px;
+  height: 52px;
+  font-size: var(--text-base);
+}
+
+[data-theme='light'] .monogram {
+  color: color-mix(in srgb, var(--monogram-accent) 75%, #000);
+}
+
+/* ---------- Lists ---------- */
+.check-list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.check-list li {
+  position: relative;
+  padding-left: 1.75rem;
+  color: var(--color-text-soft);
+}
+
+.check-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 1rem;
+  height: 0.6rem;
+  border-left: 2px solid var(--color-accent);
+  border-bottom: 2px solid var(--color-accent);
+  transform: rotate(-45deg) scale(0.8);
+  transform-origin: center;
+}
+
+.check-list--compact {
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Spinner ---------- */
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
