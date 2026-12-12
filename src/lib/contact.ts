@@ -86,6 +86,14 @@ export async function sendContact(values: ContactPayload, signal?: AbortSignal):
 
   const explicitFailure = data.success === false || data.success === 'false';
   if (!response.ok || explicitFailure) {
+    // FormSubmit refuses every message until the owner clicks the activation link it e-mailed.
+    // Never show that setup message to visitors; point the owner to it in the console instead.
+    if (/activat/i.test(data.message ?? '')) {
+      console.warn(
+        `[contact] FormSubmit is not activated yet for ${profile.email}. Open the "Activate Form" e-mail sent to that address and click the button once.`,
+      );
+      throw new ContactError('The contact form is temporarily unavailable.');
+    }
     throw new ContactError(
       data.message || data.error || `The message could not be sent (error ${response.status}). Please try again later.`,
     );

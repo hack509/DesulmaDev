@@ -57,10 +57,15 @@
 
 /* ---------- Phones ---------- */
 @media (max-width: 639px) {
-  /* Hero: smaller portrait, aligned with the text column. */
+  /* Hero: smaller portrait, centred with its caption. */
   .portrait {
-    justify-self: start;
-    width: min(240px, 66vw);
+    justify-self: center;
+    width: min(260px, 72vw);
+    margin-inline: auto;
+  }
+
+  .portrait__caption {
+    text-align: center;
   }
 
   /* Filters scroll sideways: fade the edge so it is obvious there is more. */

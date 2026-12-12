@@ -224,6 +224,25 @@ test.describe('contact form', () => {
     await expect(page.locator('#name')).toHaveValue('Test Recruiter');
   });
 
+  test('hides the FormSubmit activation notice from visitors', async ({ page }) => {
+    await page.route(CONTACT_ENDPOINT, (route) =>
+      route.fulfill({
+        json: { success: 'false', message: "This form needs Activation. We've sent you an email containing an 'Activate Form' button." },
+      }),
+    );
+    await page.goto('/');
+    await page.waitForTimeout(2600);
+    await fillValid(page);
+    await page.getByTestId('contact-submit').click();
+    const status = page.getByTestId('contact-status');
+    await expect(status).toContainText('temporarily unavailable');
+    await expect(status).not.toContainText('Activation');
+    await expect(status.getByRole('link', { name: 'desulmajohnsley@gmail.com' })).toHaveAttribute(
+      'href',
+      'mailto:desulmajohnsley@gmail.com',
+    );
+  });
+
   test('blocks instant (bot-like) submissions without calling the service', async ({ page }) => {
     let called = false;
     await page.route(CONTACT_ENDPOINT, (route) => {
